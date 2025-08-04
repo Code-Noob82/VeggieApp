@@ -1,4 +1,4 @@
-package de.syntax_institut.theveggieapp
+package de.syntax_institut.theveggieapp.remote
 
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -24,6 +24,14 @@ import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
+import de.syntax_institut.theveggieapp.navigation.BottomNavigationBar
+import de.syntax_institut.theveggieapp.ui.theme.favorites.FavoriteViewModel
+import de.syntax_institut.theveggieapp.ui.theme.favorites.FavoritesScreen
+import de.syntax_institut.theveggieapp.navigation.FavoritesScreenRoute
+import de.syntax_institut.theveggieapp.navigation.NavigationItem
+import de.syntax_institut.theveggieapp.ui.theme.veggie.VeggieScreen
+import de.syntax_institut.theveggieapp.navigation.VeggieScreenRoute
+import de.syntax_institut.theveggieapp.ui.theme.veggie.VeggieViewModel
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable

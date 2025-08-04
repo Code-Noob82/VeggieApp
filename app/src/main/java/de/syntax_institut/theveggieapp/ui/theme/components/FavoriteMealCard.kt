@@ -1,13 +1,14 @@
-package de.syntax_institut.theveggieapp
+package de.syntax_institut.theveggieapp.ui.theme.components
 
+import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.AddCircle
+import androidx.compose.material.icons.filled.Delete
 import androidx.compose.material3.ElevatedCard
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -20,42 +21,48 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import coil3.compose.AsyncImage
+import de.syntax_institut.theveggieapp.model.FavoriteMeal
+import de.syntax_institut.theveggieapp.model.PLACEHOLDER_FAVORITE_MEALS
 import de.syntax_institut.theveggieapp.ui.theme.TheVeggieAppTheme
 
 @Composable
-fun VeggieMealCard(
+fun FavoriteMealCard(
     modifier: Modifier = Modifier,
-    veggieMeal: VeggieMeal,
-    markVeggieMealAsFavorite: (VeggieMeal) -> Unit
+    favoriteMeal: FavoriteMeal,
+    markVeggieMealAsFavorite: (FavoriteMeal) -> Unit
 ) {
     ElevatedCard(
         modifier = modifier
             .fillMaxWidth()
             .padding(horizontal = 8.dp, vertical = 2.dp)
     ) {
-        Row(verticalAlignment = Alignment.CenterVertically) {
+        Column {
             AsyncImage(
-                model = veggieMeal.strMealThumb,
+                model = favoriteMeal.mealImageURL,
                 contentDescription = null,
                 contentScale = ContentScale.Crop,
                 modifier = Modifier
-                    .size(64.dp)
+                    .height(96.dp)
             )
-            Spacer(Modifier.width(8.dp))
-            Text(
-                text = veggieMeal.strMeal,
-                fontWeight = FontWeight.Normal,
-                modifier = Modifier
-                    .padding(12.dp)
-                    .weight(1f)
-            )
-            Spacer(Modifier.width(8.dp))
-            IconButton(onClick = {
-                markVeggieMealAsFavorite(veggieMeal)
-            }) {
-                Icon(Icons.Default.AddCircle, Icons.Default.AddCircle.name)
+
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                Spacer(Modifier.width(8.dp))
+                Text(
+                    text = favoriteMeal.mealName,
+                    fontWeight = FontWeight.Normal,
+                    modifier = Modifier
+                        .padding(12.dp)
+                        .weight(1f)
+                )
+                Spacer(Modifier.width(8.dp))
+                IconButton(onClick = {
+                    markVeggieMealAsFavorite(favoriteMeal)
+                }) {
+                    Icon(Icons.Default.Delete, Icons.Default.Delete.name)
+                }
             }
         }
+
     }
 }
 
@@ -63,7 +70,6 @@ fun VeggieMealCard(
 @Composable
 private fun MealCardPreview() {
     TheVeggieAppTheme {
-        val placeholderMeal = PLACEHOLDER_VEGGIE_MEALS.first()
-        VeggieMealCard(veggieMeal = placeholderMeal){}
+        FavoriteMealCard(favoriteMeal = PLACEHOLDER_FAVORITE_MEALS.first()) {}
     }
 }

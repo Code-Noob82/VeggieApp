@@ -1,7 +1,8 @@
-package de.syntax_institut.theveggieapp
+package de.syntax_institut.theveggieapp.remote
 
 import com.squareup.moshi.Moshi
 import com.squareup.moshi.kotlin.reflect.KotlinJsonAdapterFactory
+import de.syntax_institut.theveggieapp.model.VeggieMealsResponse
 import retrofit2.Retrofit
 import retrofit2.converter.moshi.MoshiConverterFactory
 import retrofit2.http.GET

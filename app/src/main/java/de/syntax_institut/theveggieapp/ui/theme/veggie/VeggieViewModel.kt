@@ -1,9 +1,13 @@
-package de.syntax_institut.theveggieapp
+package de.syntax_institut.theveggieapp.ui.theme.veggie
 
 import android.app.Application
 import android.util.Log
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
+import de.syntax_institut.theveggieapp.model.FavoriteMeal
+import de.syntax_institut.theveggieapp.data.local.FavoritesDatabase
+import de.syntax_institut.theveggieapp.model.VeggieMeal
+import de.syntax_institut.theveggieapp.remote.VeggieMealAPI
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch

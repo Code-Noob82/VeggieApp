@@ -1,4 +1,4 @@
-package de.syntax_institut.theveggieapp
+package de.syntax_institut.theveggieapp.ui.theme.favorites
 
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
@@ -8,16 +8,20 @@ import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
 import androidx.lifecycle.viewmodel.compose.viewModel
 
+
 @Composable
-fun VeggieScreen(
+fun FavoritesScreen(
     modifier: Modifier = Modifier,
-    veggieViewModel: VeggieViewModel = viewModel(),
+    favoriteViewModel: FavoriteViewModel = viewModel()
 ) {
-    val veggieMeals by veggieViewModel.veggieMealsState.collectAsState()
+    val favoriteMeals by favoriteViewModel.allFavoriteMeals.collectAsState()
 
     Box(modifier = modifier.fillMaxSize()) {
-        VeggieMealsList(veggieMeals) { meal ->
-            veggieViewModel.markVeggieMealAsFavorite(meal)
-        }
+        FavoriteMealsList(
+            favoriteMeals = favoriteMeals,
+            deleteFavoriteMeal = { favoriteMeal ->
+                favoriteViewModel.removeFavoriteMeal(favoriteMeal)
+            }
+        )
     }
 }
