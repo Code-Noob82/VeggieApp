@@ -5,6 +5,7 @@ import android.util.Log
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
 import de.syntax_institut.theveggieapp.data.FavoriteMealsRepository
+import de.syntax_institut.theveggieapp.data.FavoriteMealsRepositoryInterface
 import de.syntax_institut.theveggieapp.model.FavoriteMeal
 import de.syntax_institut.theveggieapp.data.local.FavoritesDatabase
 import kotlinx.coroutines.flow.SharingStarted
@@ -14,14 +15,16 @@ import kotlinx.coroutines.launch
 
 class FavoriteViewModel(application: Application) : AndroidViewModel(application) {
 
-    private val repository: FavoriteMealsRepository
+    // Die Variable ist vom Typ des Interfaces, die Instanz ist die konkrete Klasse.
+    private val repository: FavoriteMealsRepositoryInterface
 
     init {
         val dao = FavoritesDatabase.getDatabase(application).dao()
+        // Hier wird das konkrete Objekt zugewiesen.
         repository = FavoriteMealsRepository(dao)
     }
 
-    val allFavoriteMeals: StateFlow <List<FavoriteMeal>> = repository.allFavoriteMeals.stateIn(
+    val allFavoriteMeals: StateFlow<List<FavoriteMeal>> = repository.allFavoriteMeals.stateIn(
         scope = viewModelScope,
         started = SharingStarted.WhileSubscribed(5000L),
         initialValue = emptyList()
@@ -32,7 +35,7 @@ class FavoriteViewModel(application: Application) : AndroidViewModel(application
             try {
                 repository.removeFavorite(favoriteMeal)
             } catch (e: Exception) {
-                Log.e("ERROR", "Error while trying to delete favorite meal ${e.localizedMessage}")
+                Log.e("FAVORITE_VIEW_MODEL", "Error while deleting favorite meal", e)
             }
         }
     }

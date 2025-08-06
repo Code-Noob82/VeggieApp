@@ -11,31 +11,42 @@ import kotlinx.coroutines.flow.Flow
  *
  * @param favoritesDao Das Data Access Object für die Favoriten-Tabelle.
  */
-class FavoriteMealsRepository(private val favoritesDao: FavoritesDao) {
+/**
+ * Interface für das FavoriteMealsRepository.
+ * Definiert den öffentlichen Vertrag, den das Repository erfüllen muss.
+ */
+interface FavoriteMealsRepositoryInterface {
+    val allFavoriteMeals: Flow<List<FavoriteMeal>>
+    suspend fun addFavorite(meal: FavoriteMeal)
+    suspend fun removeFavorite(meal: FavoriteMeal)
+}
+
+/**
+ * Konkrete Implementierung des Repository, das die Datenoperationen für
+ * favorisierte Mahlzeiten verwaltet.
+ *
+ * @param favoritesDao Das Data Access Object für die Favoriten-Tabelle.
+ */
+class FavoriteMealsRepository(
+    private val favoritesDao: FavoritesDao
+) : FavoriteMealsRepositoryInterface {
 
     /**
      * Ein Flow, der die Liste aller favorisierten Mahlzeiten aus der Datenbank bereitstellt.
-     * Dieser Flow wird automatisch aktualisiert, sobald sich Daten in der Tabelle ändern.
      */
-    val allFavoriteMeals: Flow<List<FavoriteMeal>> = favoritesDao.getAllVeggieMeals()
+    override val allFavoriteMeals: Flow<List<FavoriteMeal>> = favoritesDao.getAllVeggieMeals()
 
     /**
      * Fügt eine Mahlzeit zu den Favoriten hinzu.
-     * Dies ist eine suspend-Funktion, da sie auf der Datenbank ausgeführt wird.
-     *
-     * @param meal Das [FavoriteMeal]-Objekt, das eingefügt werden soll.
      */
-    suspend fun addFavorite(meal: FavoriteMeal) {
+    override suspend fun addFavorite(meal: FavoriteMeal) {
         favoritesDao.insertFavoriteMeal(meal)
     }
 
     /**
      * Entfernt eine Mahlzeit aus den Favoriten.
-     * Dies ist eine suspend-Funktion für Datenbankoperationen.
-     *
-     * @param meal Das [FavoriteMeal]-Objekt, das gelöscht werden soll.
      */
-    suspend fun removeFavorite(meal: FavoriteMeal) {
+    override suspend fun removeFavorite(meal: FavoriteMeal) {
         favoritesDao.deleteMeal(meal)
     }
 }
