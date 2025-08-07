@@ -31,12 +31,6 @@ import de.syntax_institut.theveggieapp.ui.theme.veggie.VeggieScreen
 import de.syntax_institut.theveggieapp.ui.theme.veggie.VeggieViewModel
 import org.koin.androidx.compose.koinViewModel
 
-// Definiert die Routen für die Navigation
-enum class Screen {
-    Veggie,
-    Favorites
-}
-
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun AppNavigation() {

@@ -65,3 +65,17 @@ val appModule = module {
         FavoriteViewModel(get())
     }
 }
+
+
+/**
+ * Die Vorteile von Dependency Injection kurz und bündig:
+ *
+ * * **Bessere Testbarkeit:** Du kannst beim Testen ganz einfach "Fälschungen" (Mocks) an eine Klasse übergeben, anstatt echte Abhängigkeiten wie eine Datenbank oder eine API zu verwenden.
+ *
+ * * **Weniger Abhängigkeiten (Entkopplung):** Deine Klassen sind unabhängiger. Eine Klasse muss nicht wissen, *wie* ihre Werkzeuge (Abhängigkeiten) erstellt werden, sie bekommt sie einfach von außen. Das macht den Code flexibler.
+ *
+ * * **Einfachere Wartung:** Alle "Baupläne" für deine Objekte sind an einem zentralen Ort (z. B. im Koin-Modul). Das macht den Code übersichtlicher und leichter zu verwalten.
+ *
+ * * **Höhere Wiederverwendbarkeit:** Unabhängige Komponenten lassen sich leichter in anderen Teilen der App oder in anderen Projekten wiederverwenden.
+ *
+ */

@@ -1,14 +1,10 @@
 package de.syntax_institut.theveggieapp.ui.theme.favorites
 
-import android.app.Application
 import android.util.Log
-import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import de.syntax_institut.theveggieapp.data.FavoriteMealsRepository
 import de.syntax_institut.theveggieapp.data.FavoriteMealsRepositoryInterface
 import de.syntax_institut.theveggieapp.model.FavoriteMeal
-import de.syntax_institut.theveggieapp.data.local.FavoritesDatabase
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.stateIn
