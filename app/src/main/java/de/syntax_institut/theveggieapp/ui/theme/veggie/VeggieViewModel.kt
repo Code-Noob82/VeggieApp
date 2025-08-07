@@ -3,6 +3,7 @@ package de.syntax_institut.theveggieapp.ui.theme.veggie
 import android.app.Application
 import android.util.Log
 import androidx.lifecycle.AndroidViewModel
+import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import de.syntax_institut.theveggieapp.data.FavoriteMealsRepository
 import de.syntax_institut.theveggieapp.data.FavoriteMealsRepositoryInterface
@@ -17,19 +18,16 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
 
-class VeggieViewModel(application: Application) : AndroidViewModel(application) {
-
-    // Beide Repositories werden als Interface-Typ deklariert.
-    // Die konkreten Implementierungen werden instanziiert.
-    private val veggieMealsRepository: VeggieMealsRepositoryInterface = VeggieMealsRepository(VeggieMealAPI.retrofitService)
-    private val favoriteMealsRepository: FavoriteMealsRepositoryInterface =
-        FavoriteMealsRepository(FavoritesDatabase.getDatabase(application).dao())
+class VeggieViewModel(
+    private val veggieMealsRepository: VeggieMealsRepositoryInterface,
+    private val favoriteMealsRepository: FavoriteMealsRepositoryInterface
+) : ViewModel() {
 
     private val _veggieMealsState = MutableStateFlow<List<VeggieMeal>>(emptyList())
     val veggieMealsState: StateFlow<List<VeggieMeal>> = _veggieMealsState.asStateFlow()
 
     init {
-
+        // Lade die Gerichte direkt beim Start des ViewModels.
         getVeggieMeals()
     }
 

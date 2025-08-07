@@ -3,6 +3,7 @@ package de.syntax_institut.theveggieapp.ui.theme.favorites
 import android.app.Application
 import android.util.Log
 import androidx.lifecycle.AndroidViewModel
+import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import de.syntax_institut.theveggieapp.data.FavoriteMealsRepository
 import de.syntax_institut.theveggieapp.data.FavoriteMealsRepositoryInterface
@@ -13,16 +14,9 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
 
-class FavoriteViewModel(application: Application) : AndroidViewModel(application) {
-
-    // Die Variable ist vom Typ des Interfaces, die Instanz ist die konkrete Klasse.
+class FavoriteViewModel(
     private val repository: FavoriteMealsRepositoryInterface
-
-    init {
-        val dao = FavoritesDatabase.getDatabase(application).dao()
-        // Hier wird das konkrete Objekt zugewiesen.
-        repository = FavoriteMealsRepository(dao)
-    }
+) : ViewModel() {
 
     val allFavoriteMeals: StateFlow<List<FavoriteMeal>> = repository.allFavoriteMeals.stateIn(
         scope = viewModelScope,
