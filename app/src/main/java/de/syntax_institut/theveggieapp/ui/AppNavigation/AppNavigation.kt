@@ -14,6 +14,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.testTag
 import androidx.navigation.NavDestination.Companion.hierarchy
 import androidx.navigation.NavGraph.Companion.findStartDestination
 import androidx.navigation.compose.NavHost
@@ -58,7 +59,9 @@ fun AppNavigation() {
                     IconButton(onClick = { veggieViewModel.pickMealOfTheDay() }) {
                         Icon(Icons.Default.CardGiftcard, contentDescription = "Gericht des Tages")
                     }
-                    IconButton(onClick = { veggieViewModel.getVeggieMeals() }) {
+                    IconButton(onClick = { veggieViewModel.getVeggieMeals() },
+                        modifier = Modifier.testTag("RefreshButton")
+                    ) {
                         Icon(Icons.Default.Refresh, contentDescription = "Refresh Meals")
                     }
                 }

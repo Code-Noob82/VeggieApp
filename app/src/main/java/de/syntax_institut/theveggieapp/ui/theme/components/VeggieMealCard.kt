@@ -23,6 +23,7 @@ import coil3.compose.AsyncImage
 import de.syntax_institut.theveggieapp.model.PLACEHOLDER_VEGGIE_MEALS
 import de.syntax_institut.theveggieapp.model.VeggieMeal
 import de.syntax_institut.theveggieapp.ui.theme.TheVeggieAppTheme
+import de.syntax_institut.theveggieapp.utils.truncateText
 
 @Composable
 fun VeggieMealCard(
@@ -45,7 +46,7 @@ fun VeggieMealCard(
             )
             Spacer(Modifier.width(8.dp))
             Text(
-                text = veggieMeal.strMeal,
+                text = truncateText(veggieMeal.strMeal),
                 fontWeight = FontWeight.Normal,
                 modifier = Modifier
                     .padding(12.dp)
