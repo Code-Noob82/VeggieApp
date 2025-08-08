@@ -11,6 +11,8 @@ import de.syntax_institut.theveggieapp.ui.theme.favorites.FavoriteViewModel
 import de.syntax_institut.theveggieapp.ui.theme.veggie.VeggieViewModel
 import org.koin.android.ext.koin.androidContext
 import org.koin.core.module.dsl.viewModel
+import org.koin.core.module.dsl.singleOf
+import org.koin.dsl.bind
 import org.koin.dsl.module
 
 /**
@@ -20,8 +22,7 @@ import org.koin.dsl.module
  */
 val appModule = module {
 
-    // Stellt die Room-Datenbank als Singleton zur Verfügung.
-    // `androidContext()` liefert den benötigten Kontext.
+    // Singleton-Definitionen für Datenbank, DAO, API und Repositories
     single {
         Room.databaseBuilder(
             androidContext(),
@@ -29,41 +30,22 @@ val appModule = module {
             "favorite_meals" // Wichtig: Der Name muss mit der Definition in der DB-Klasse übereinstimmen
         ).build()
     }
+    single { get<FavoritesDatabase>().dao() }
+    single { VeggieMealAPI.retrofitService }
 
-    // Stellt das DAO als Singleton zur Verfügung.
-    // `get()` holt sich automatisch die bereits definierte Datenbank-Instanz.
-    single {
-        get<FavoritesDatabase>().dao()
-    }
+    // Repository-Definitionen
+    // singleOf erstellt die Instanz, bind weist sie dem Interface zu.
+    singleOf(::VeggieMealsRepository) bind VeggieMealsRepositoryInterface::class
+    singleOf(::FavoriteMealsRepository) bind FavoriteMealsRepositoryInterface::class
 
-    // Stellt den Retrofit-Service als Singleton zur Verfügung.
-    single {
-        VeggieMealAPI.retrofitService
-    }
+    // NEU: Factory-Definition für den MealSelector
+    // Erstellt bei jeder Anforderung eine neue Instanz.
+    factory { MealSelector() }
 
-    // Stellt das VeggieMealsRepository zur Verfügung.
-    // Koin weiß, dass es den API-Service (get()) hier einfügen muss.
-    single<VeggieMealsRepositoryInterface> {
-        VeggieMealsRepository(get())
-    }
-
-    // Stellt das FavoriteMealsRepository zur Verfügung.
-    // Koin fügt hier automatisch das DAO (get()) ein.
-    single<FavoriteMealsRepositoryInterface> {
-        FavoriteMealsRepository(get())
-    }
-
-    // Stellt das VeggieViewModel zur Verfügung.
-    // Koin fügt hier beide benötigten Repositories ein.
-    viewModel {
-        VeggieViewModel(get(), get())
-    }
-
-    // Stellt das FavoriteViewModel zur Verfügung.
-    // Koin fügt hier das FavoriteMealsRepository ein.
-    viewModel {
-        FavoriteViewModel(get())
-    }
+    // ViewModel-Definitionen
+    // Das VeggieViewModel erhält jetzt den MealSelector als zusätzliche Abhängigkeit.
+    viewModel { VeggieViewModel(get(), get(), get()) }
+    viewModel { FavoriteViewModel(get()) }
 }
 
 
